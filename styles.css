@@ -240,6 +240,129 @@ main div.sourceCode {
     color: var(--ctm-accent);
 }
 
+/* --- University logos (projects site): grid of six partner tiles -------------------
+   Each logo comes in a light and a dark version (Theme/logos/), switched with the
+   colour scheme: <img class="ctm-logo-light"> + <img class="ctm-logo-dark">. */
+.ctm-unis {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.2rem;
+    margin: 1.5rem 0 2rem;
+}
+@media (max-width: 767.98px) {
+    .ctm-unis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.ctm-uni {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 1.6rem 1rem 1.2rem;
+    border: 1px solid var(--ctm-line);
+    border-top: 3px solid var(--ctm-accent);
+    border-radius: 6px;
+    text-decoration: none !important;
+    color: inherit !important;
+    transition: border-color 0.15s, transform 0.15s;
+}
+.ctm-uni:hover {
+    border-color: var(--ctm-accent);
+    transform: translateY(-2px);
+}
+.ctm-uni-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 5.5rem;
+    margin-bottom: 1.1rem;
+}
+.ctm-uni-logo img {
+    max-width: 85%;
+    max-height: 100%;
+    object-fit: contain;
+}
+.ctm-uni strong {
+    display: block;
+    font-size: 1.02em;
+    line-height: 1.3;
+    color: var(--ctm-accent);
+}
+.ctm-uni span.ctm-uni-country {
+    display: block;
+    margin-top: 0.2rem;
+    font-size: 0.9em;
+    color: var(--ctm-muted);
+}
+/* project lists of the projects site: one closed fold per subject (<details>) */
+/* The inner spacing is padding of the fold (not margins of the table): a table is
+   100% wide, side margins would push it over the border. */
+details.ctm-fold {
+    border: 1px solid var(--ctm-line);
+    border-radius: 6px;
+    margin: 0 0 0.8rem;
+    padding: 0 1.1rem;
+    overflow-x: auto;
+}
+details.ctm-fold > summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: baseline;
+    gap: 0.8rem;
+    margin: 0 -1.1rem;
+    padding: 0.8rem 1.1rem;
+    font-size: 1.1em;
+    font-weight: 600;
+}
+details.ctm-fold > summary::-webkit-details-marker { display: none; }
+details.ctm-fold > summary::before {
+    content: "›";
+    display: inline-block;
+    width: 0.8rem;
+    color: var(--ctm-accent);
+    transition: transform 0.15s;
+}
+details.ctm-fold[open] > summary::before { transform: rotate(90deg); }
+details.ctm-fold > summary:hover { color: var(--ctm-accent); }
+details.ctm-fold[open] > summary { border-bottom: 1px solid var(--ctm-line); }
+.ctm-count {
+    margin-left: auto;
+    font-size: 0.8em;
+    font-weight: 400;
+    color: var(--ctm-muted);
+}
+details.ctm-fold > *:not(summary) { margin: 0.6rem 0 0.9rem; }
+details.ctm-fold table {
+    width: 100%;
+    margin: 0;
+}
+/* "← University" link at the top of an overview page */
+a.ctm-back {
+    display: inline-block;
+    margin-bottom: 0.6rem;
+    text-decoration: none;
+    font-size: 0.95em;
+}
+
+/* buttons to the material on a project's overview page */
+a.ctm-material {
+    margin: 0 0.4rem 0.5rem 0;
+}
+/* logo at the top of a university page */
+/* Same box as the logo on the start-page tiles, so every logo has the same size. */
+img.ctm-unilogo {
+    width: 14rem;
+    max-width: 85%;
+    height: 5.5rem;
+    object-fit: contain;
+    object-position: left center;
+    margin: 0.5rem 0 1rem;
+}
+.ctm-logo-dark { display: none !important; }
+body.quarto-dark .ctm-logo-light { display: none !important; }
+body.quarto-dark .ctm-logo-dark { display: inline !important; }
+
 /* --- Footer: EU logo + disclaimer ---------------------------------------------------
    The EU logo has blue lettering; on the dark theme it sits on a white plate (the EU
    rules allow the logo on a white background). The disclaimer is long, so it is small. */

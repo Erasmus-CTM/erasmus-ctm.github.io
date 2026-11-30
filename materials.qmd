@@ -10,7 +10,7 @@ you can copy and adapt them for your own course.
 
 A Quarto book on linear algebra with numerical methods in Python, with a set of projects based on its structure. It comes in an instructor and a student version and is also available as PDF.
 
-[Open the book](https://erasmus-ctm.github.io/linalg-project/){.btn .btn-primary}
+[Open the book](https://erasmus-ctm.github.io/thematicProjects/website/UiO.html){.btn .btn-primary}
 [Source](https://github.com/Erasmus-CTM/linalg-project){.btn .btn-outline-secondary}
 
 ## Numerical Methods for Engineers (NTNU)
@@ -21,7 +21,8 @@ question and uses small examples, figures and Python experiments. The course com
 eleven projects, which are also in the [Project Pool](projects/index.qmd), and a set of
 exam problems. Licence: CC BY-SA 4.0.
 
-[Open the course](https://aacchhee.github.io/ingmat3a_ntnu/){.btn .btn-primary}
+[Open the course](https://erasmus-ctm.github.io/thematicProjects/website/NTNU.html){.btn .btn-primary}
+[Source](https://github.com/aacchhee/ingmat3a_ntnu){.btn .btn-outline-secondary}
 
 ## Python Crash Course
 

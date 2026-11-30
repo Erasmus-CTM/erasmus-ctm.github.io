@@ -1,8 +1,8 @@
-"""Build the project pool catalogue (projects/projects.yml) from GitHub.
+"""Build the project pool catalogue (projects/projects.yml) from thematicProjects.
 
-Reads the public repository Erasmus-CTM/thematicProjects: every folder
-<Subject>/<Topic>/<Project>/ with a README.md is one project. The README holds
-the metadata as a bullet list:
+All CTM projects live in the repository Erasmus-CTM/thematicProjects, which is also
+published as a website (https://erasmus-ctm.github.io/thematicProjects/). Every
+project there is a folder with a README.md that holds the metadata as a bullet list:
 
     # Road planning
 
@@ -10,41 +10,54 @@ the metadata as a bullet list:
     * **Study programme:** Civil engineering; Land surveying
     * **Prerequisites:** Planar curves; curvature
     * **Languages:** Danish
+    * **University:** AAU            (optional, default: the collection)
+    * **Authors:** Jane Doe          (optional)
+    * **Subject:** Calculus          (optional, default: from the path)
+    * **Topic:** Curves              (optional, default: from the path)
 
-Optional (proposed, not yet used in the repository):
+Collections (folders):  Calculus/*/*, LinearAlgebra/*/*  (AAU),  DTU/*/*,
+NTNU/Projects/*,  UiO/Projects/*,  LU/Projects/*,  RUB/Projects/*.  Each entry of the pool links to the project's
+overview page on the thematicProjects website.
 
-    * **University:** AAU
-    * **Authors:** Jane Doe; John Doe
-
-Projects from other sources (e.g. the DTU site) are listed by hand in
-projects/projects-extra.yml and are appended unchanged.
+Projects from anywhere else can still be listed by hand in projects/projects-extra.yml;
+it is appended unchanged.
 
 Run from the folder ctm-website/ (standard library + git):
 
-    python -I tools/update_projects.py
+    python -I tools/update_projects.py                       # from GitHub (main)
+    python -I tools/update_projects.py ../thematicProjects   # from a local copy
 
-Then render as usual (quarto preview / quarto render). Rendering itself never
-touches the network - the catalogue is the checked-in projects.yml.
+Then render as usual. Rendering itself never touches the network - the catalogue is
+the checked-in projects.yml.
 """
+import fnmatch
 import json
 import pathlib
 import re
 import subprocess
 import sys
 import tempfile
-import urllib.parse
 
 ORG = "Erasmus-CTM"
 REPO = "thematicProjects"
 BRANCH = "main"
-# Without a "University:" line in the README this value is used: the projects
-# in thematicProjects come from AAU.
-DEFAULT_UNIVERSITY = "AAU"
+SITE = "https://erasmus-ctm.github.io/thematicProjects"
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "projects" / "projects.yml"
 EXTRA = ROOT / "projects" / "projects-extra.yml"
 
+# README glob -> (collection label shown in the pool, default university)
+COLLECTIONS = [
+    ("Calculus/*/*/README.md",      "Thematic projects", "AAU"),
+    ("LinearAlgebra/*/*/README.md", "Thematic projects", "AAU"),
+    ("DTU/SmallProjects/*/README.md", "Small projects", "DTU"),
+    ("DTU/LargeProjects/*/README.md", "Large projects", "DTU"),
+    ("NTNU/Projects/*/README.md",   "Matematikk 3A", "NTNU"),
+    ("UiO/Projects/*/README.md",    "Linear algebra book", "UiO"),
+    ("LU/Projects/*/README.md",     "Python crash course", "LU"),
+    ("RUB/Projects/*/README.md",    "Interactive tutorials", "RUB"),
+]
 SUBJECTS = {"Calculus": "Calculus", "LinearAlgebra": "Linear Algebra"}
 LANG_CODES = {"DA": "Danish", "EN": "English", "DE": "German", "NO": "Norwegian", "SV": "Swedish"}
 
@@ -69,53 +82,78 @@ def parse_readme(text: str) -> dict:
     return meta
 
 
+class GitSource:
+    """Files of a (shallow, not checked out) clone, read with git."""
+    def __init__(self, repo: pathlib.Path):
+        self.repo = repo
+
+    def git(self, *args: str) -> str:
+        return subprocess.run(["git", "-C", str(self.repo), *args], check=True,
+                              capture_output=True).stdout.decode("utf-8")
+
+    def paths(self) -> list[str]:
+        return self.git("-c", "core.quotePath=false", "ls-tree", "-r", "--name-only", "HEAD").splitlines()
+
+    def read(self, path: str) -> str:
+        return self.git("show", f"HEAD:{path}")
+
+
+class DirSource:
+    """Files of a local folder (e.g. ../thematicProjects with unpushed changes)."""
+    def __init__(self, root: pathlib.Path):
+        self.root = root
+
+    def paths(self) -> list[str]:
+        skip = ("_site/", ".quarto/", ".git/")
+        return [p.relative_to(self.root).as_posix() for p in self.root.rglob("*")
+                if p.is_file() and not p.relative_to(self.root).as_posix().startswith(skip)]
+
+    def read(self, path: str) -> str:
+        return (self.root / path).read_text(encoding="utf-8")
+
+
 def main() -> int:
+    if len(sys.argv) > 1:
+        return build(DirSource(pathlib.Path(sys.argv[1]).resolve()))
     # Shallow clone WITHOUT checkout into a temporary folder; files are read straight
-    # from git. (No GitHub API -> no rate limit. No checkout -> works on Windows,
-    # where the repository's folder "aux/" is a reserved name and cannot be created.)
+    # from git. (No GitHub API -> no rate limit. No checkout -> works on Windows even
+    # with folder names that Windows reserves.)
     with tempfile.TemporaryDirectory() as tmp:
         repo = pathlib.Path(tmp) / REPO
         subprocess.run(["git", "clone", "--quiet", "--depth", "1", "--no-checkout",
                         "--branch", BRANCH, f"https://github.com/{ORG}/{REPO}.git", str(repo)],
                        check=True)
-        return build(repo)
+        return build(GitSource(repo))
 
 
-def git(repo: pathlib.Path, *args: str) -> str:
-    return subprocess.run(["git", "-C", str(repo), *args], check=True,
-                          capture_output=True).stdout.decode("utf-8")
-
-
-def build(repo: pathlib.Path) -> int:
-    paths = sorted(git(repo, "-c", "core.quotePath=false", "ls-tree", "-r",
-                       "--name-only", "HEAD").splitlines())
-    readmes = [p for p in paths if p.count("/") == 3 and p.endswith("/README.md")]
-
+def build(src) -> int:
+    paths = sorted(src.paths())
     items = []
-    for readme in readmes:
-        folder = readme.rsplit("/", 1)[0]
-        subject, topic, project = folder.split("/")
-        meta = parse_readme(git(repo, "show", f"HEAD:{readme}"))
-
-        # language versions actually present as rendered HTML files (…DA.html, …EN.html)
-        versions = sorted({m.group(1) for p in paths if p.startswith(folder + "/")
-                           for m in [re.search(r"([A-Z]{2})\.html$", p)] if m})
-        languages = meta.get("languages") or ", ".join(LANG_CODES.get(v, v) for v in versions)
-
-        items.append({
-            "title": meta.get("title", split_camel(project)),
-            "path": f"https://github.com/{ORG}/{REPO}/tree/{BRANCH}/{urllib.parse.quote(folder)}",
-            "subject": SUBJECTS.get(subject, split_camel(subject)),
-            "topic": split_camel(topic),
-            "workload": meta.get("workload", ""),
-            "programme": meta.get("study programme", ""),
-            "prerequisites": meta.get("prerequisites", ""),
-            "languages": languages.replace(";", ","),
-            "university": meta.get("university", DEFAULT_UNIVERSITY),
-            "authors": meta.get("authors", ""),
-            "source": f"{REPO}",
-            "categories": [SUBJECTS.get(subject, subject), split_camel(topic)],
-        })
+    for pattern, collection, default_uni in COLLECTIONS:
+        for readme in [p for p in paths if fnmatch.fnmatch(p, pattern) and p.count("/") == pattern.count("/")]:
+            folder = readme.rsplit("/", 1)[0]
+            parts = folder.split("/")
+            meta = parse_readme(src.read(readme))
+            subject = meta.get("subject") or SUBJECTS.get(parts[0], split_camel(parts[0]))
+            topic = meta.get("topic") or (split_camel(parts[1]) if parts[0] in SUBJECTS else "")
+            # language versions present as task sheets (…DA.qmd, …EN.qmd)
+            versions = sorted({m.group(1) for p in paths if p.startswith(folder + "/")
+                               for m in [re.search(r"([A-Z]{2})\.qmd$", p)] if m})
+            languages = meta.get("languages") or ", ".join(LANG_CODES.get(v, v) for v in versions)
+            items.append({
+                "title": meta.get("title", split_camel(parts[-1])),
+                "path": f"{SITE}/{folder}/",
+                "subject": subject,
+                "topic": topic,
+                "workload": meta.get("workload", ""),
+                "programme": meta.get("study programme", ""),
+                "prerequisites": meta.get("prerequisites", ""),
+                "languages": languages.replace(";", ","),
+                "university": meta.get("university", default_uni),
+                "authors": meta.get("authors", ""),
+                "source": collection,
+                "categories": [x for x in (subject, topic) if x],
+            })
 
     lines = [
         "# GENERATED by tools/update_projects.py from github.com/Erasmus-CTM/thematicProjects.",
@@ -128,13 +166,14 @@ def build(repo: pathlib.Path) -> int:
                   "languages", "university", "authors", "source"):
             lines.append(f"  {k}: {q(it[k])}")
         lines.append("  categories: [" + ", ".join(q(c) for c in it["categories"]) + "]")
-    if EXTRA.exists():
+    extra = [l for l in EXTRA.read_text(encoding="utf-8").splitlines()
+             if l.strip() and not l.lstrip().startswith("#")] if EXTRA.exists() else []
+    if extra:
         lines.append("")
         lines.append("# ---- appended from projects-extra.yml ----")
-        lines.extend(l for l in EXTRA.read_text(encoding="utf-8").splitlines()
-                     if not l.lstrip().startswith("#"))
+        lines.extend(extra)
     OUT.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print(f"{len(items)} projects from {REPO} (+ extra) -> {OUT.relative_to(ROOT)}")
+    print(f"{len(items)} projects from {REPO} (+ {'extra' if extra else 'no extra'}) -> {OUT.relative_to(ROOT)}")
     return 0
 
 

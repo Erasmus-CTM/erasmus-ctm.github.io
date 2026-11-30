@@ -1,0 +1,14 @@
+# Partner logos
+
+Official logos of the six CTM partner universities, taken from their own websites
+on 30.11.2026. `<name>.svg/png` is for light backgrounds, `<name>-dark.*` for dark ones.
+Logos are trademarks of the universities: use them only to name the partner, unchanged.
+
+| File | Source |
+|---|---|
+| `aau.*` | Header logo of en.aau.dk (inline SVG, "Aalborg University"). Colour #211a51 = AAU navy from the site's CSS (the SVG itself uses the text colour) |
+| `dtu.*` | dtu.dk → About → Visual identity: `dtu-logo_red1.zip`, `dtu-logo_white1.zip` (Corporate Red / White, RGB). The PDF in the package converted to SVG with pdftocairo (vector, unchanged), page cropped to the logo |
+| `lu.*` | staff.lu.se → Logotype: `lu-logotype-print-digital.zip`, English, `LundUniversity_C2line_RGB/NEG.png` (scaled to 400 px height, transparent margin cropped) |
+| `ntnu.*` | Header logo of ntnu.edu: `ntnu-logo-web-v1.svg`. Dark version: everything white (negative version per NTNU's profile rules) |
+| `uio.*` | UiO design manual → formal logo, English: `04_uio_full_logo_eng_pos.svg`, `03_uio_full_logo_eng_neg.svg` (only the empty artboard margin cropped via viewBox) |
+| `rub.*` | Header logo of ruhr-uni-bochum.de (`themes/custom/rub/logo.svg`, white = `rub-dark.svg`). Light version: same file in RUB blue #17365c (colour of the site header). The original files are in the RUB brand portal (markenportal.ruhr-uni-bochum.de, RUB login) |

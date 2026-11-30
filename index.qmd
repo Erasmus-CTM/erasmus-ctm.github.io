@@ -11,7 +11,7 @@ collects it in one place.
 
 ::: {.ctm-figures}
 <div><b>6</b>partner universities</div>
-<div><b>50+</b>projects in the pool</div>
+<div><b>70+</b>projects in the pool</div>
 <div><b>3</b>open courses + workshops</div>
 <div><b>10</b>software repositories</div>
 :::
