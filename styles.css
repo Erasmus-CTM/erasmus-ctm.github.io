@@ -65,9 +65,11 @@ main h2 {
 main table.table-sm {
     font-size: 0.9em;
 }
-/* Only on small screens: a too-wide table scrolls in its own box. On desktop tables
-   stay real tables at full width, so the column widths (tbl-colwidths) work. */
-@media (max-width: 767.98px) {
+/* Only on small screens and small laptops (below 1200px the text column is narrow,
+   about 350px at 1000px): a too-wide table scrolls in its own box instead of running
+   under the contents on the right. From 1200px tables stay real tables at full width,
+   so the column widths (tbl-colwidths) work. */
+@media (max-width: 1199.98px) {
   main table {
     display: block;
     max-width: 100%;
@@ -96,6 +98,27 @@ main table.table > :not(caption) > * > * {
 }
 main table.table > tbody > tr > td {
     border-bottom: 1px solid var(--ctm-line);
+}
+/* Tables must fit into the text column, otherwise they run under the contents on the
+   right. So: links (URLs, mail addresses) may break anywhere, status markers may
+   wrap between words, compact tables have less inner space. Check with
+   many-column tables (wp/*.qmd) after changes. */
+main table.table:not(.quarto-listing-table) td a {
+    overflow-wrap: anywhere;
+}
+main table.table .ctm-status {
+    white-space: normal;
+}
+main table.table-sm > :not(caption) > * > *,
+main table.quarto-listing-table > :not(caption) > * > * {
+    padding: 0.45rem 0.4rem;
+}
+main table.table-sm > :not(caption) > * > *:first-child,
+main table.quarto-listing-table > :not(caption) > * > *:first-child {
+    padding-left: 0.65rem;
+}
+main table.quarto-listing-table {
+    font-size: 0.9em;
 }
 main table.table > tbody > tr:last-child > td {
     border-bottom: none;
@@ -130,6 +153,21 @@ body.quarto-dark .ctm-status.done {
     color: #6fd08f;
 }
 
+/* Collapsible page sections (event pages):
+   ::: {.callout-note .ctm-section collapse="true" appearance="minimal"} + ## Title */
+main .callout.ctm-section {
+    border-left-color: var(--ctm-accent) !important;
+    margin: 1.4rem 0;
+}
+main .callout.ctm-section .callout-title-container {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--ctm-accent);
+}
+main .callout.ctm-section .callout-body-container {
+    padding-top: 0.5rem;
+}
+
 /* Separator between sections (--- in the .qmd) */
 main hr {
     margin: 2.8rem 0 0.5rem;
@@ -142,6 +180,12 @@ main .quarto-listing-table table,
 main table.quarto-listing-table {
     display: table;
     width: 100%;
+}
+/* ... and scroll in their container when the text column is too narrow (see above) */
+@media (max-width: 1199.98px) {
+  main .quarto-listing-container-table {
+    overflow-x: auto;
+  }
 }
 main .katex-display {
     overflow-x: auto;
