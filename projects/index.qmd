@@ -2,23 +2,6 @@
 title: "Project Pool"
 subtitle: "Group projects that use mathematics in real applications"
 toc: false
-listing:
-  id: pool
-  contents: projects.yml
-  type: table
-  fields: [title, subject, topic, workload, languages, university]
-  field-display-names:
-    title: "Project"
-    subject: "Subject"
-    topic: "Topic"
-    workload: "Workload"
-    languages: "Languages"
-    university: "From"
-  sort-ui: [title, subject, topic, university]
-  filter-ui: [title, subject, topic, languages, university]
-  categories: true
-  sort: [subject, topic, title]
-  page-size: 100
 ---
 
 Each project takes a problem from engineering, science or economics as its starting
@@ -26,22 +9,66 @@ point and solves it with the mathematics of the first year: calculus and linear
 algebra, supported by Python. The projects are made for groups of students; the
 expected workload is given for each project.
 
-All projects are hosted on the [CTM Projects](https://erasmus-ctm.github.io/thematicProjects/)
-site, sorted by the university they come from. Click a project to open its overview
-page with the material. Use the search box or the categories on the right to filter.
+All projects are on the [CTM Projects](https://erasmus-ctm.github.io/thematicProjects/)
+site, sorted by the university they come from. Choose a university to see its projects
+and material.
 
-::: {#pool}
+<!-- Raw HTML: pandoc would wrap the links into one <p>, the grid needs them as
+     direct children. Each logo has a light and a dark version (Theme/logos/). -->
+```{=html}
+<div class="ctm-unis">
+<a class="ctm-uni" href="https://erasmus-ctm.github.io/thematicProjects/website/NTNU.html">
+<span class="ctm-uni-logo"><img class="ctm-logo-light" src="../Theme/logos/ntnu.svg" alt="NTNU logo"><img class="ctm-logo-dark" src="../Theme/logos/ntnu-dark.svg" alt="NTNU logo"></span>
+<strong>Norwegian University of Science and Technology</strong>
+<span class="ctm-uni-country">Norway</span>
+</a>
+<a class="ctm-uni" href="https://erasmus-ctm.github.io/thematicProjects/website/LU.html">
+<span class="ctm-uni-logo"><img class="ctm-logo-light" src="../Theme/logos/lu.png" alt="Lund University logo"><img class="ctm-logo-dark" src="../Theme/logos/lu-dark.png" alt="Lund University logo"></span>
+<strong>Lund University</strong>
+<span class="ctm-uni-country">Sweden</span>
+</a>
+<a class="ctm-uni" href="https://erasmus-ctm.github.io/thematicProjects/website/AAU.html">
+<span class="ctm-uni-logo"><img class="ctm-logo-light" src="../Theme/logos/aau.svg" alt="Aalborg University logo"><img class="ctm-logo-dark" src="../Theme/logos/aau-dark.svg" alt="Aalborg University logo"></span>
+<strong>Aalborg University</strong>
+<span class="ctm-uni-country">Denmark</span>
+</a>
+<a class="ctm-uni" href="https://erasmus-ctm.github.io/thematicProjects/website/DTU.html">
+<span class="ctm-uni-logo"><img class="ctm-logo-light" src="../Theme/logos/dtu.svg" alt="DTU logo"><img class="ctm-logo-dark" src="../Theme/logos/dtu-dark.svg" alt="DTU logo"></span>
+<strong>Technical University of Denmark</strong>
+<span class="ctm-uni-country">Denmark</span>
+</a>
+<a class="ctm-uni" href="https://erasmus-ctm.github.io/thematicProjects/website/UiO.html">
+<span class="ctm-uni-logo"><img class="ctm-logo-light" src="../Theme/logos/uio.svg" alt="University of Oslo logo"><img class="ctm-logo-dark" src="../Theme/logos/uio-dark.svg" alt="University of Oslo logo"></span>
+<strong>University of Oslo</strong>
+<span class="ctm-uni-country">Norway</span>
+</a>
+<a class="ctm-uni" href="https://erasmus-ctm.github.io/thematicProjects/website/RUB.html">
+<span class="ctm-uni-logo"><img class="ctm-logo-light" src="../Theme/logos/rub.svg" alt="Ruhr University Bochum logo"><img class="ctm-logo-dark" src="../Theme/logos/rub-dark.svg" alt="Ruhr University Bochum logo"></span>
+<strong>Ruhr University Bochum</strong>
+<span class="ctm-uni-country">Germany</span>
+</a>
+</div>
+```
+
+<!-- The tiles above are web only; the PDF gets this list. -->
+::: {.content-visible unless-format="html"}
+- [Norwegian University of Science and Technology](https://erasmus-ctm.github.io/thematicProjects/website/NTNU.html), Norway
+- [Lund University](https://erasmus-ctm.github.io/thematicProjects/website/LU.html), Sweden
+- [Aalborg University](https://erasmus-ctm.github.io/thematicProjects/website/AAU.html), Denmark
+- [Technical University of Denmark](https://erasmus-ctm.github.io/thematicProjects/website/DTU.html), Denmark
+- [University of Oslo](https://erasmus-ctm.github.io/thematicProjects/website/UiO.html), Norway
+- [Ruhr University Bochum](https://erasmus-ctm.github.io/thematicProjects/website/RUB.html), Germany
 :::
+
+[All projects in one list](https://erasmus-ctm.github.io/thematicProjects/website/all.html)
 
 ### Add your projects
 
-The pool is built from the repository
-[Erasmus-CTM/thematicProjects](https://github.com/Erasmus-CTM/thematicProjects):
-the script `tools/update_projects.py` in the repository of this website reads the
-README of every project and creates the table above. New projects appear here with
-the next update of this website. The same README also makes the project's overview
-page on the [CTM Projects](https://erasmus-ctm.github.io/thematicProjects/) site.
-Each project is a folder with its material and a `README.md` that starts like this:
+The pool is the repository
+[Erasmus-CTM/thematicProjects](https://github.com/Erasmus-CTM/thematicProjects).
+Each project is a folder with its material and a `README.md`. The README makes the
+project's overview page on the [CTM Projects](https://erasmus-ctm.github.io/thematicProjects/)
+site, so a new project appears there with the next build. The README starts like this:
 
 ```markdown
 # Road planning

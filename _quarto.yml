@@ -4,13 +4,15 @@
 #   quarto preview          # local preview with live reload
 #   quarto render           # -> _site/
 #
-# The project pool is the generated file projects/projects.yml
-# (python -I tools/update_projects.py), rendering needs no network.
+# The project pool page shows the six university logos and links to the CTM Projects
+# site (erasmus-ctm.github.io/thematicProjects), where the projects are.
 project:
   type: website
   output-dir: _site
   resources:
     - Theme/*.png          # dark logo is only referenced from styles.css
+    - Theme/logos/*.svg    # university logos (raw HTML tiles are not scanned by Quarto)
+    - Theme/logos/*.png
 
 website:
   title: "CTM – Computational Thinking makes sense of Mathematics"
@@ -45,6 +47,8 @@ website:
         contents:
           - text: "About the project"
             href: about.qmd
+          - text: "Meet the Team"
+            href: team.qmd
   # EU logo: official "Co-funded by the European Union" SVG, taken from
   # Erasmus-CTM/thematicProjects (aux/footerEN.html). Disclaimer: the standard
   # Erasmus+ wording (to be confirmed by the coordinator).
@@ -69,5 +73,20 @@ format:
     toc: true
     toc-title: "Contents"
     css: styles.css
+    # "Download PDF" under the table of contents: every page is also rendered as PDF (Typst,
+    # comes with Quarto, no LaTeX needed).
+    format-links:
+      - format: typst
+        text: "Download PDF"
+        icon: file-pdf
+      # Quarto adds a second link ("Typst") unless the list also holds a format name;
+      # "pdf" is not rendered, so it adds nothing and only switches that off.
+      - pdf
+  typst:
+    papersize: a4
+    margin: {x: 2cm, y: 2cm}
+    toc: false
 
 lang: en
+language:
+  related-formats-title: "Download"   # heading of the PDF link (default: Other Formats)

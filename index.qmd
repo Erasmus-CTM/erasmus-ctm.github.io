@@ -10,10 +10,10 @@ mathematics. Everything the project produced is openly available. This page
 collects it in one place.
 
 ::: {.ctm-figures}
-<div><b>6</b>partner universities</div>
-<div><b>70+</b>projects in the pool</div>
-<div><b>3</b>open courses + workshops</div>
-<div><b>10</b>software repositories</div>
+<div><b>6</b> partner universities</div>
+<div><b>70+</b> projects in the pool</div>
+<div><b>3</b> open courses + workshops</div>
+<div><b>10</b> software repositories</div>
 :::
 
 <!-- Raw HTML so that pandoc does not wrap the three links into one <p>
@@ -23,7 +23,7 @@ collects it in one place.
 <a class="ctm-tile" href="projects/index.html">
 <strong>Project Pool</strong>
 <span>Short group projects that start from a real application: bridges, wind turbines,
-circuits, tomography. Filter by subject, topic, workload and language.</span>
+circuits, tomography. Sorted by the university they come from.</span>
 </a>
 <a class="ctm-tile" href="materials.html">
 <strong>Course Materials</strong>
@@ -38,15 +38,60 @@ AI feedback. No server needed.</span>
 </div>
 ```
 
+::: {.content-visible unless-format="html"}
+- [Project Pool](projects/index.qmd): short group projects that start from a real application.
+- [Course Materials](materials.qmd): open books, crash courses and tutorials.
+- [Software](software.qmd): Quarto extensions for interactive exercises.
+:::
+
 ## Who we are
 
-| Institution | Country |
-|---|---|
-| Norwegian University of Science and Technology (NTNU), coordinator | Norway |
-| Lund University (LU) | Sweden |
-| Aalborg University (AAU) | Denmark |
-| Technical University of Denmark (DTU) | Denmark |
-| University of Oslo (UiO) | Norway |
-| Ruhr University Bochum (RUB) | Germany |
+Six universities in four countries. Click a university to meet its team.
+
+<!-- Raw HTML, see above. Each logo has a light and a dark version (Theme/logos/). -->
+```{=html}
+<div class="ctm-unis">
+<a class="ctm-uni" href="team.html#ntnu">
+<span class="ctm-uni-logo"><img class="ctm-logo-light" src="Theme/logos/ntnu.svg" alt="NTNU logo"><img class="ctm-logo-dark" src="Theme/logos/ntnu-dark.svg" alt="NTNU logo"></span>
+<strong>Norwegian University of Science and Technology</strong>
+<span class="ctm-uni-country">Norway · coordinator</span>
+</a>
+<a class="ctm-uni" href="team.html#lu">
+<span class="ctm-uni-logo"><img class="ctm-logo-light" src="Theme/logos/lu.png" alt="Lund University logo"><img class="ctm-logo-dark" src="Theme/logos/lu-dark.png" alt="Lund University logo"></span>
+<strong>Lund University</strong>
+<span class="ctm-uni-country">Sweden</span>
+</a>
+<a class="ctm-uni" href="team.html#aau">
+<span class="ctm-uni-logo"><img class="ctm-logo-light" src="Theme/logos/aau.svg" alt="Aalborg University logo"><img class="ctm-logo-dark" src="Theme/logos/aau-dark.svg" alt="Aalborg University logo"></span>
+<strong>Aalborg University</strong>
+<span class="ctm-uni-country">Denmark</span>
+</a>
+<a class="ctm-uni" href="team.html#dtu">
+<span class="ctm-uni-logo"><img class="ctm-logo-light" src="Theme/logos/dtu.svg" alt="DTU logo"><img class="ctm-logo-dark" src="Theme/logos/dtu-dark.svg" alt="DTU logo"></span>
+<strong>Technical University of Denmark</strong>
+<span class="ctm-uni-country">Denmark</span>
+</a>
+<a class="ctm-uni" href="team.html#uio">
+<span class="ctm-uni-logo"><img class="ctm-logo-light" src="Theme/logos/uio.svg" alt="University of Oslo logo"><img class="ctm-logo-dark" src="Theme/logos/uio-dark.svg" alt="University of Oslo logo"></span>
+<strong>University of Oslo</strong>
+<span class="ctm-uni-country">Norway</span>
+</a>
+<a class="ctm-uni" href="team.html#rub">
+<span class="ctm-uni-logo"><img class="ctm-logo-light" src="Theme/logos/rub.svg" alt="Ruhr University Bochum logo"><img class="ctm-logo-dark" src="Theme/logos/rub-dark.svg" alt="Ruhr University Bochum logo"></span>
+<strong>Ruhr University Bochum</strong>
+<span class="ctm-uni-country">Germany</span>
+</a>
+</div>
+```
+
+<!-- The tiles above are web only; the PDF gets this list. -->
+::: {.content-visible unless-format="html"}
+- [Norwegian University of Science and Technology](team.qmd#ntnu), Norway (coordinator)
+- [Lund University](team.qmd#lu), Sweden
+- [Aalborg University](team.qmd#aau), Denmark
+- [Technical University of Denmark](team.qmd#dtu), Denmark
+- [University of Oslo](team.qmd#uio), Norway
+- [Ruhr University Bochum](team.qmd#rub), Germany
+:::
 
 More on the project, its aims and its funding: [About](about.qmd).
