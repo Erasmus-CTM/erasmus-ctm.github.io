@@ -10,96 +10,39 @@ contributors at each of them.
 
 ![](Theme/logos/ntnu.svg){.ctm-teamlogo .ctm-logo-light height="1.5cm" fig-alt="NTNU logo"}[![](Theme/logos/ntnu-dark.svg){.ctm-teamlogo .ctm-logo-dark fig-alt="NTNU logo"}]{.content-visible when-format="html"}
 
-[Norway]{.ctm-team-country}
-
-::: {.ctm-people}
-::: {.ctm-person}
-[[AC]{.ctm-avatar aria-hidden="true"}]{.content-visible when-format="html"}
-**Andrey Chesnokov**
-[Project coordinator]{.ctm-role}
-:::
-:::
+- Andrey Chesnokov, project coordinator
 
 ## Lund University {#lu}
 
 ![](Theme/logos/lu.png){.ctm-teamlogo .ctm-logo-light height="1.5cm" fig-alt="Lund University logo"}[![](Theme/logos/lu-dark.png){.ctm-teamlogo .ctm-logo-dark fig-alt="Lund University logo"}]{.content-visible when-format="html"}
 
-[Sweden]{.ctm-team-country}
-
-::: {.ctm-people}
-::: {.ctm-person}
-[[JO]{.ctm-avatar aria-hidden="true"}]{.content-visible when-format="html"}
-**Jan-Fredrik Olsen**
-:::
-::: {.ctm-person}
-[[RK]{.ctm-avatar aria-hidden="true"}]{.content-visible when-format="html"}
-**Robert Klöfkorn**
-:::
-:::
+- Jan-Fredrik Olsen
+- Robert Klöfkorn
 
 ## Aalborg University {#aau}
 
 ![](Theme/logos/aau.svg){.ctm-teamlogo .ctm-logo-light height="1.5cm" fig-alt="Aalborg University logo"}[![](Theme/logos/aau-dark.svg){.ctm-teamlogo .ctm-logo-dark fig-alt="Aalborg University logo"}]{.content-visible when-format="html"}
 
-[Denmark]{.ctm-team-country}
-
-::: {.ctm-people}
-::: {.ctm-person}
-[[RC]{.ctm-avatar aria-hidden="true"}]{.content-visible when-format="html"}
-**René Bødker Christensen**
-:::
-::: {.ctm-person}
-[[MR]{.ctm-avatar aria-hidden="true"}]{.content-visible when-format="html"}
-**Morten Grud Rasmussen**
-:::
-:::
+- René Bødker Christensen
+- Morten Grud Rasmussen
 
 ## Technical University of Denmark {#dtu}
 
 ![](Theme/logos/dtu.svg){.ctm-teamlogo .ctm-logo-light height="1.5cm" fig-alt="DTU logo"}[![](Theme/logos/dtu-dark.svg){.ctm-teamlogo .ctm-logo-dark fig-alt="DTU logo"}]{.content-visible when-format="html"}
 
-[Denmark]{.ctm-team-country}
-
-::: {.ctm-people}
-::: {.ctm-person}
-[[JL]{.ctm-avatar aria-hidden="true"}]{.content-visible when-format="html"}
-**Jakob Lemvig**
-:::
-::: {.ctm-person}
-[[UP]{.ctm-avatar aria-hidden="true"}]{.content-visible when-format="html"}
-**Ulrik Engelund Pedersen**
-:::
-:::
+- Jakob Lemvig
 
 ## University of Oslo {#uio}
 
 ![](Theme/logos/uio.svg){.ctm-teamlogo .ctm-logo-light height="1.5cm" fig-alt="University of Oslo logo"}[![](Theme/logos/uio-dark.svg){.ctm-teamlogo .ctm-logo-dark fig-alt="University of Oslo logo"}]{.content-visible when-format="html"}
 
-[Norway]{.ctm-team-country}
-
-::: {.ctm-people}
-::: {.ctm-person}
-[[ØR]{.ctm-avatar aria-hidden="true"}]{.content-visible when-format="html"}
-**Øyvind Ryan**
-:::
-:::
+- Øyvind Ryan
 
 ## Ruhr University Bochum {#rub}
 
 ![](Theme/logos/rub.svg){.ctm-teamlogo .ctm-logo-light height="1.5cm" fig-alt="Ruhr University Bochum logo"}[![](Theme/logos/rub-dark.svg){.ctm-teamlogo .ctm-logo-dark fig-alt="Ruhr University Bochum logo"}]{.content-visible when-format="html"}
 
-[Germany]{.ctm-team-country}
-
-::: {.ctm-people}
-::: {.ctm-person}
-[[MK]{.ctm-avatar aria-hidden="true"}]{.content-visible when-format="html"}
-**Michael Kallweit**
-:::
-::: {.ctm-person}
-[[JH]{.ctm-avatar aria-hidden="true"}]{.content-visible when-format="html"}
-**Jörg Härterich**
-:::
-:::
+- Michael Kallweit
 
 ## Contact
 
